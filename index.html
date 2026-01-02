@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LifeApp - Gentle Momentum</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Space+Grotesk:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-orb orb-one"></div>
+    <div class="bg-orb orb-two"></div>
+    <div class="bg-grid"></div>
+
+    <header class="hero" data-reveal style="--delay: 0ms">
+      <div class="hero-content">
+        <p class="eyebrow">LifeApp · Gentle Momentum</p>
+        <h1>Move from mental blocks to small wins, one steady step at a time.</h1>
+        <p class="subhead">
+          This space helps with food prep, energy dips, communication practice, and
+          living with more joy. No pressure. Just tiny, doable moves that add up.
+        </p>
+        <div class="hero-actions">
+          <button class="primary" id="start-reset">Start 60-sec reset</button>
+          <button class="ghost" id="random-prompt">New communication prompt</button>
+        </div>
+        <div class="reset-panel" id="reset-panel" aria-live="polite">
+          <div class="reset-timer">
+            <div class="reset-circle">
+              <span id="reset-count">60</span>
+              <small>seconds</small>
+            </div>
+            <div class="reset-guide">
+              <h3>Quick reset</h3>
+              <p>
+                Breathe in 4 · hold 4 · breathe out 6. Let your shoulders drop. You only
+                need a single minute to restart.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-card" data-reveal style="--delay: 120ms">
+        <h2>Today can be light</h2>
+        <p>
+          Pick just one: eat something simple, prep one ingredient, or send a kind
+          message. Done is perfect.
+        </p>
+        <div class="micro-steps" id="micro-steps">
+          <label><input type="checkbox" value="water" />Drink water</label>
+          <label><input type="checkbox" value="simple" />Eat a simple meal</label>
+          <label><input type="checkbox" value="prep" />Prep one ingredient</label>
+          <label><input type="checkbox" value="connect" />Send one message</label>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section" data-reveal style="--delay: 60ms">
+        <div class="section-head">
+          <h2>Fuel + Flow focus board</h2>
+          <p>
+            Daily memory + tiny steps. Check things off and keep momentum without
+            overthinking.
+          </p>
+        </div>
+        <div class="card-grid">
+          <div class="card todo-card">
+            <h3>Today's to-dos</h3>
+            <p class="muted">Stored on this device only.</p>
+            <div class="todo-input">
+              <input id="todo-input" placeholder="Add a tiny task" />
+              <button class="ghost" id="add-todo">Add</button>
+            </div>
+            <div class="todo-progress" id="todo-progress">0 of 0 done</div>
+            <ul class="todo-list" id="todo-list"></ul>
+            <p class="small" id="todo-next"></p>
+            <div class="todo-actions">
+              <button class="ghost" id="clear-completed">Clear completed</button>
+              <button class="ghost" id="reset-todos">Reset defaults</button>
+            </div>
+          </div>
+          <div class="card protocol-card">
+            <h3>3-minute "Get Unstuck" protocol</h3>
+            <p class="muted">
+              When you can't eat or cook, follow the script. No negotiation.
+            </p>
+            <div class="protocol-meta">
+              <span class="pill" id="protocol-timer">2:40</span>
+              <span class="small" id="protocol-status">Ready when you are.</span>
+            </div>
+            <ol class="protocol-list" id="protocol-list">
+              <li>Water first (30s): drink a full glass.</li>
+              <li>
+                Pick 1 no-cook fuel (30s): fruit + nuts, yogurt + granola, or peanut
+                butter toast.
+              </li>
+              <li>Make it ugly on purpose (60s): just assemble.</li>
+              <li>Eat 5 bites only (30s): you're allowed to stop after 5.</li>
+              <li>Win statement (10s): "I fed myself. That's the job."</li>
+            </ol>
+            <div class="protocol-actions">
+              <button class="primary" id="protocol-start">Start protocol</button>
+              <button class="ghost" id="protocol-reset">Reset</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Start today (10 minutes total)</h3>
+            <ul>
+              <li>Put 2-minute foods at eye level.</li>
+              <li>Set a daily alarm: "Water + 5 bites".</li>
+              <li>Choose 3 safe meals to repeat for a week.</li>
+              <li>After eating, do a 30-sec communication rep.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" data-reveal style="--delay: 80ms">
+        <div class="section-head">
+          <h2>Minimum viable meals</h2>
+          <p>
+            Your brain is tired; use templates. The 1-1-1 plate is protein + carb +
+            color.
+          </p>
+        </div>
+        <div class="card-grid">
+          <div class="card">
+            <h3>Build a 1-1-1 plate</h3>
+            <div class="form-row">
+              <label for="protein">Protein</label>
+              <select id="protein">
+                <option>Tofu</option>
+                <option>Paneer</option>
+                <option>Lentils</option>
+                <option>Chickpeas</option>
+                <option>Greek/soy yogurt</option>
+                <option>Eggs (if you eat)</option>
+                <option>Edamame</option>
+                <option>Tempeh</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="carb">Carb</label>
+              <select id="carb">
+                <option>Rice</option>
+                <option>Roti</option>
+                <option>Bread</option>
+                <option>Quinoa</option>
+                <option>Oats</option>
+                <option>Pasta</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="color">Color</label>
+              <select id="color">
+                <option>Spinach</option>
+                <option>Frozen mixed veg</option>
+                <option>Tomatoes</option>
+                <option>Cucumber</option>
+                <option>Carrots</option>
+                <option>Fruit</option>
+              </select>
+            </div>
+            <button class="primary" id="build-plate">Build plate</button>
+            <p class="muted" id="plate-output"></p>
+          </div>
+          <div class="card">
+            <h3>Zero-friction pantry</h3>
+            <p class="muted">Stock once, repeat weekly. Think vending machine.</p>
+            <ul>
+              <li>
+                <strong>Proteins:</strong> canned chickpeas/beans, lentils packs, tofu,
+                yogurt/soy yogurt, paneer.
+              </li>
+              <li>
+                <strong>Carbs:</strong> microwave rice packets, oats, bread,
+                tortillas/rotis.
+              </li>
+              <li>
+                <strong>Colors:</strong> frozen mixed veg, spinach, bananas, apples,
+                salad kits.
+              </li>
+              <li>
+                <strong>Fats/flavor:</strong> peanut butter, olive oil, nuts, hummus,
+                salsa, soy sauce, spice mix.
+              </li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>2-minute meals</h3>
+            <ul>
+              <li>Microwave rice + canned beans + salsa + cheese (optional).</li>
+              <li>Hummus wrap: tortilla + hummus + salad mix.</li>
+              <li>Oats + milk + banana + peanut butter.</li>
+              <li>Yogurt bowl: yogurt + granola + fruit.</li>
+              <li>Instant ramen + frozen veg + tofu.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" data-reveal style="--delay: 100ms">
+        <div class="section-head">
+          <h2>Energy gaps + no-shame review</h2>
+          <p>Practical checks and one neutral fix at a time.</p>
+        </div>
+        <div class="card-grid">
+          <div class="card">
+            <h3>If fatigue is common</h3>
+            <ul>
+              <li>Protein (low protein = low energy + low mood resilience).</li>
+              <li>B12 (vegetarians often need a supplement).</li>
+              <li>Iron / ferritin (weak or tired feelings).</li>
+              <li>Vitamin D (very common low levels).</li>
+            </ul>
+            <p class="small">
+              If fatigue is frequent, consider labs with a clinician. Meanwhile, aim
+              for one protein serving in the morning.
+            </p>
+          </div>
+          <div class="card">
+            <h3>No-shame review</h3>
+            <p class="muted">Shame makes the block stronger. Pick one reason + fix.</p>
+            <div class="form-row">
+              <label for="hard-reason">What made this hard today?</label>
+              <select id="hard-reason">
+                <option>Too many choices</option>
+                <option>Kitchen felt messy</option>
+                <option>I waited too long (hangry/foggy)</option>
+                <option>I expected a perfect meal</option>
+              </select>
+            </div>
+            <button class="ghost" id="save-review">Save one fix</button>
+            <p class="small" id="review-output"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" data-reveal style="--delay: 120ms">
+        <div class="section-head">
+          <h2>Food support that meets your energy</h2>
+          <p>
+            No shame, no long recipes. Choose your energy and time, and get a
+            vegetarian-friendly idea that respects how you feel right now.
+          </p>
+        </div>
+        <div class="card-grid">
+          <div class="card">
+            <h3>Pick your lane</h3>
+            <div class="form-row">
+              <label for="energy">Energy</label>
+              <select id="energy">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="time">Time</label>
+              <select id="time">
+                <option value="10">10 minutes</option>
+                <option value="20" selected>20 minutes</option>
+                <option value="30">30+ minutes</option>
+              </select>
+            </div>
+            <button class="primary" id="meal-button">Get a meal idea</button>
+          </div>
+          <div class="card" id="meal-result" aria-live="polite">
+            <h3>Meal idea</h3>
+            <p class="muted">Choose energy + time to see an option.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" data-reveal style="--delay: 120ms">
+        <div class="section-head">
+          <h2>Daily energy check-in</h2>
+          <p>
+            Tracking helps you notice patterns without judgement. This stays on your
+            device only.
+          </p>
+        </div>
+        <div class="card-grid">
+          <div class="card">
+            <div class="form-row">
+              <label for="energy-slider">Energy (1-5)</label>
+              <input type="range" min="1" max="5" value="3" id="energy-slider" />
+              <span id="energy-value">3</span>
+            </div>
+            <div class="form-row">
+              <label for="mood">Mood</label>
+              <select id="mood">
+                <option>Heavy</option>
+                <option>Neutral</option>
+                <option selected>Okay</option>
+                <option>Bright</option>
+                <option>Joyful</option>
+              </select>
+            </div>
+            <button class="primary" id="save-checkin">Save check-in</button>
+            <p class="small" id="checkin-note"></p>
+          </div>
+          <div class="card">
+            <h3>Last 7 days</h3>
+            <div class="spark" id="spark"></div>
+            <p class="muted" id="spark-label">No entries yet.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" data-reveal style="--delay: 120ms">
+        <div class="section-head">
+          <h2>Communication practice</h2>
+          <p>
+            Use tiny scripts when your words feel stuck. Keep it simple and kind.
+          </p>
+        </div>
+        <div class="tab-bar" role="tablist">
+          <button
+            class="tab-button active"
+            data-tab="everyday"
+            role="tab"
+            aria-selected="true"
+            type="button"
+          >
+            Everyday
+          </button>
+          <button
+            class="tab-button"
+            data-tab="introvert"
+            role="tab"
+            aria-selected="false"
+            type="button"
+          >
+            Introvert mode
+          </button>
+        </div>
+        <div class="tab-panel active" id="tab-everyday" role="tabpanel">
+          <div class="card-grid">
+            <div class="card">
+              <h3>Prompt of the moment</h3>
+              <p id="prompt-text" class="muted">Tap "New communication prompt".</p>
+            </div>
+            <div class="card">
+              <h3>Build a sentence</h3>
+              <div class="form-row">
+                <label for="feel">I feel</label>
+                <input id="feel" placeholder="tired, overwhelmed, hopeful" />
+              </div>
+              <div class="form-row">
+                <label for="when">When</label>
+                <input id="when" placeholder="the kitchen feels chaotic" />
+              </div>
+              <div class="form-row">
+                <label for="need">I need / would like</label>
+                <input id="need" placeholder="a simple plan or a short break" />
+              </div>
+              <button class="ghost" id="build-script">Create message</button>
+              <p id="script-output" class="script-output"></p>
+            </div>
+          </div>
+        </div>
+        <div class="tab-panel" id="tab-introvert" role="tabpanel">
+          <div class="card-grid">
+            <div class="card">
+              <h3>Introvert-friendly scripts</h3>
+              <ul>
+                <li>"I need a little time to think. I'll reply soon."</li>
+                <li>"Can we keep this short? I'm low on energy."</li>
+                <li>"I care about this. Can we decide one thing at a time?"</li>
+                <li>"I'm quiet today, but I'm listening."</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>Gentle prompt</h3>
+              <p id="gentle-prompt" class="muted">
+                Tap "New gentle prompt" for a low-pressure script.
+              </p>
+              <button class="ghost" id="gentle-prompt-button">
+                New gentle prompt
+              </button>
+            </div>
+            <div class="card">
+              <h3>1-minute rep</h3>
+              <p class="muted">
+                Right after you eat, pick one: voice note, message, or mirror
+                practice.
+              </p>
+              <div class="form-row">
+                <label for="rep-choice">Choose your rep</label>
+                <select id="rep-choice">
+                  <option>Voice note: I feel / because / next</option>
+                  <option>One message: quick update</option>
+                  <option>Mirror practice: one slow sentence</option>
+                </select>
+              </div>
+              <button class="primary" id="mark-rep">Mark rep done</button>
+              <p class="small" id="rep-note"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" data-reveal style="--delay: 140ms">
+        <div class="section-head">
+          <h2>Gentle purpose map</h2>
+          <p>
+            When you feel stuck, pick a lane: body, home, or connection. Choose one
+            micro action only.
+          </p>
+        </div>
+        <div class="card-grid">
+          <div class="card">
+            <h3>Body</h3>
+            <ul>
+              <li>Stretch for 2 minutes.</li>
+              <li>Eat a handful of nuts or fruit.</li>
+              <li>Warm tea + sit somewhere calm.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Home</h3>
+            <ul>
+              <li>Wash one dish.</li>
+              <li>Set out tomorrow's breakfast.</li>
+              <li>Open a window for 5 minutes.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Connection</h3>
+            <ul>
+              <li>Send a “thinking of you” text.</li>
+              <li>Ask for help with one small thing.</li>
+              <li>Share one gratitude.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" data-reveal style="--delay: 160ms">
+        <div class="section-head">
+          <h2>Notes for the tough moments</h2>
+          <p>
+            You deserve support. If things feel heavy, consider talking to someone you
+            trust or a professional who can help.
+          </p>
+        </div>
+        <div class="card">
+          <p class="muted">
+            This app is not a replacement for medical or mental health care. It's a
+            gentle guide to help you build momentum.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Made for small steps, big heart energy.</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
